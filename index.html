@@ -111,7 +111,7 @@
    <h2 class="lines"><span class="l"><span>Le dos raconte</span></span><span class="l"><span>la suite</span></span></h2>
    <p class="rv d1">Fond vissé plein, gravé du monogramme AF, du nom du modèle et d'un numéro de série. Un texte personnel peut s'y ajouter. Texte provisoire.</p>
    <ul class="rv d2">
-    <li><span>Mouvement</span><span>Automatique NH35A</span></li>
+    <li><span>Mouvement</span><span>Calibre type NH35</span></li>
     <li><span>Diamètre</span><span>40,00 mm</span></li>
     <li><span>Épaisseur</span><span>13 mm</span></li>
     <li><span>Boîtier</span><span>Alu 6061, puis inox 316L</span></li>
@@ -163,8 +163,8 @@
   <p class="lead rv d1">La division sur-mesure du Design Studio AF Valtier. Des matières, des teintes et des cadrans qui n'existent qu'une fois. Texte provisoire.</p>
   <div class="tiers">
    <a class="tier rv" href="#config" data-cur="Choisir"><span class="rn">I</span><h3>Standard</h3><p>La SEMIORKA dans ses six teintes officielles, alu ou inox.</p><ul><li>Six couleurs de cadran</li><li>Scratch noir ou métal</li><li>N° de série gravé</li></ul><span class="go">Configurer <svg width="16" height="16"><use href="#arr"/></svg></span></a>
-   <a class="tier rv d1" href="configurateur.html#eod" data-cur="Entrer"><span class="rn">II</span><h3>EOD Defined</h3><p>Un atelier guidé en chapitres, pour aller plus loin que le catalogue.</p><ul><li>Teinte libre et accent</li><li>Aiguilles de toute couleur</li><li>Boîtier alu anodisé, teintes à confirmer</li><li>Gravure personnelle, « EOD » au dos</li></ul><span class="go">Entrer dans l'atelier <svg width="16" height="16"><use href="#arr"/></svg></span></a>
-   <a class="tier rv d2" href="#contact" data-cur="Écrire"><span class="rn">III</span><h3>EOD Bespoke</h3><p>Une pièce unique, sur devis, dessinée à quatre mains.</p><ul><li>Matières rares, plus tard</li><li>Cadran illustré libre</li><li>Prise de rendez-vous</li></ul><span class="go">Prendre rendez-vous <svg width="16" height="16"><use href="#arr"/></svg></span></a>
+   <a class="tier rv d1" href="configurateur.html#eod" data-cur="Entrer"><span class="rn">II</span><h3>EOD Defined</h3><p>Un atelier guidé en chapitres, pour aller plus loin que le catalogue.</p><ul><li>Teinte libre et accent</li><li>Aiguilles de toute couleur</li><li>Boîtier alu anodisé, teintes à confirmer</li><li>Gravure personnelle, « EOD » au dos</li><li>Mouvement Seiko NH35A d'origine</li></ul><span class="go">Entrer dans l'atelier <svg width="16" height="16"><use href="#arr"/></svg></span></a>
+   <a class="tier rv d2" href="#contact" data-cur="Écrire"><span class="rn">III</span><h3>EOD Bespoke</h3><p>Une pièce unique, sur devis, dessinée à quatre mains.</p><ul><li>Matières rares, plus tard</li><li>Cadran illustré libre</li><li>Mouvement Seiko NH35A d'origine</li><li>Prise de rendez-vous</li></ul><span class="go">Prendre rendez-vous <svg width="16" height="16"><use href="#arr"/></svg></span></a>
   </div>
   <div class="gallery">
    <div class="ph dark mask g1" data-label="Photo · Pièce EOD sur établi"><div class="par"></div></div>
@@ -234,7 +234,7 @@ const CH=[
  ["I","Le boîtier","Polygonal, cornes anguleuses, lunette lisse intégrée à la carrure. Dessiné dans FreeCAD depuis novembre 2025.","img/grey-inox.webp"],
  ["II","Le cadran","Monobloc en laiton, brossé soleil, peint à la main. Six teintes officielles.",null,"Photo · Cadran sous la loupe"],
  ["III","L'aiguille SplitBolt","La signature de la maison, découpée dans le laiton et montée sur l'heure.",null,"Photo · SplitBolt en macro"],
- ["IV","Le mouvement","Automatique NH35A, choisi pour sa robustesse et sa simplicité d'entretien.",null,"Photo · Mouvement avant emboîtage"],
+ ["IV","Le mouvement","Un calibre automatique type NH35, choisi pour sa robustesse et sa simplicité d'entretien. Les pièces EOD reçoivent un Seiko NH35A d'origine.",null,"Photo · Mouvement avant emboîtage"],
  ["V","Le bracelet","Scratch fait main à l'entre-cornes, ou métal à gros maillons et embouts intégrés.","img/noir-alu.webp"]];
 $("#track").innerHTML=CH.map(([n,t,p,img,lab])=>`<article class="card">${img?`<div class="pic"><img class="fade" src="${img}" alt="${t}" loading="lazy"></div>`:`<div class="ph" data-label="${lab}"><div class="par"></div></div>`}<div class="t"><small>${n}</small><h3>${t}</h3><p>${p}</p></div></article>`).join("");
 
@@ -248,7 +248,7 @@ const ST=[
  ["Prototype","Une première carrure imprimée en PETG pour tenir la montre en main et vérifier l'emboîtage.","Photo · Prototype PETG sur la table",["PETG","Essais d'emboîtage"],"tall"],
  ["Métal","Le boîtier est ensuite imprimé en métal, puis poncé et poli à la main jusqu'à la finition voulue.","Photo · Boîtier brut avant ponçage",["Alu 6061","Inox 316L","Ponçage main"]],
  ["Cadran","Disque de laiton découpé, brossage soleillé, peinture, décalques et vernis. Puis les index posés un à un.","Photo · Pose des index à la pince",["Laiton","Waterslide","Track Spear"],"tall"],
- ["Assemblage","Mouvement, cadran, aiguilles, fond vissé gravé : la montre est assemblée pour une seule personne.","Photo · Montre terminée sur son bracelet",["NH35A","Gravure du fond"]]];
+ ["Assemblage","Mouvement, cadran, aiguilles, fond vissé gravé : la montre est assemblée pour une seule personne.","Photo · Montre terminée sur son bracelet",["Automatique","Gravure du fond"]]];
 $("#steps").innerHTML=ST.map(([t,p,lab,tags,tall],i)=>`<div class="step"><div class="ph media mask ${tall||""}" data-label="${lab}"><div class="par" data-par=".08"></div></div><div><span class="no rv">${String(i+1).padStart(2,"0")}</span><h3 class="lines"><span class="l"><span>${t}</span></span></h3><p class="rv d1">${p}</p><div class="tags rv d2">${tags.map(x=>`<span>${x}</span>`).join("")}</div></div></div>`).join("");
 
 const JO=[["Atelier","Le premier prototype en main","Ce que l'impression PETG nous a appris sur l'emboîtage."],["Design","Pourquoi des cornes anguleuses","Cinq versions de boîtier, une seule ligne directrice."],["Cadran","Peindre un cadran à la maison","Laiton, brossage, peinture et décalques : la méthode."],["SplitBolt","Naissance d'une aiguille","De quatre pistes dessinées à une signature."],["EOD","Ce que veut dire sur-mesure","Trois niveaux, de la teinte officielle à la pièce unique."],["Matières","Alu d'abord, inox ensuite","Pourquoi la première série sera en aluminium."]];

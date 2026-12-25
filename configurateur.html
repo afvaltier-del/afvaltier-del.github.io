@@ -225,7 +225,7 @@ body.eod{background:#03140c;color:var(--ivory);--line:rgba(238,233,221,.16);--mu
 
 <!-- Standard -->
 <main id="std">
- <div class="wrap shero"><h1>Semiorka</h1><p>Model 001 · automatique NH35A · Ø 40 mm · fait main en France</p></div>
+ <div class="wrap shero"><h1>Semiorka</h1><p>Model 001 · automatique · calibre type NH35 · Ø 40 mm · fait main en France</p></div>
  <div class="sgrid">
   <section class="sstage" aria-label="Aperçu"><div id="stdStage"></div></section>
   <section>
@@ -514,7 +514,7 @@ function atelier(){
 }
 
 function summary(){
- const c=cur(),e=isE(),items=S.tab==="eod-bespoke"?[["Programme","EOD Bespoke"]]:[["Niveau",e?"EOD Defined":"Standard"],["Boîtier",caseName()],["Cadran",e?c.dial.toUpperCase():S.dialN],["Index","Track Spear, blanc"],["SplitBolt",e?c.bolt.toUpperCase():S.boltN],...(e?[["Minutes, secondes",c.hands.toUpperCase()],["Accent",c.acc?c.acc.toUpperCase():"aucun"]]:[["Minutes, secondes",S.handsN||"Blanc pur"]]),["Gravure",S.eng.trim()||"n° de série"],...(e?[["Signature","EOD gravé au dos"]]:[]),["Bracelet",STRAPS[S.strap][0]],...(S.extra?[["En supplément","Bracelet scratch noir"]]:[])];
+ const c=cur(),e=isE(),items=S.tab==="eod-bespoke"?[["Programme","EOD Bespoke"]]:[["Niveau",e?"EOD Defined":"Standard"],["Mouvement",e?"Seiko NH35A d'origine":"Calibre type NH35"],["Boîtier",caseName()],["Cadran",e?c.dial.toUpperCase():S.dialN],["Index","Track Spear, blanc"],["SplitBolt",e?c.bolt.toUpperCase():S.boltN],...(e?[["Minutes, secondes",c.hands.toUpperCase()],["Accent",c.acc?c.acc.toUpperCase():"aucun"]]:[["Minutes, secondes",S.handsN||"Blanc pur"]]),["Gravure",S.eng.trim()||"n° de série"],...(e?[["Signature","EOD gravé au dos"]]:[]),["Bracelet",STRAPS[S.strap][0]],...(S.extra?[["En supplément","Bracelet scratch noir"]]:[])];
  const h=items.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
  $("sumStd").innerHTML=h;$("sumEod").innerHTML=h;
  document.querySelectorAll(".price").forEach(p=>p.textContent=S.tab==="eod-bespoke"?"Sur devis":"Prix à définir");
