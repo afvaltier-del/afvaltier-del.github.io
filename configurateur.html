@@ -308,7 +308,7 @@ const LEDE={"eod":"","standard":"La SEMIORKA telle qu'on la fabrique : ton boît
  "eod-defined":"Tes teintes, ta gravure. Chaque option a un prix fixe, connu d'avance.",
  "eod-bespoke":"Une pièce unique, dessinée avec toi, puis fabriquée à la main."};
 
-const S={tab:"standard",view:"front",mat:"alu",dial:"#000080",dialN:"Royal Navy Blue",bolt:"#BB5522",boltN:"Clay Orange",hands:"#EDEDEA",strap:"scratch",extra:false,
+const S={tab:"standard",view:"front",mat:"alu",dial:"#000080",dialN:"Royal Navy Blue",bolt:"#BB5522",boltN:"Clay Orange",hands:"#FFFFFF",handsN:"Blanc pur",caseCol:"",caseColN:"",strap:"scratch",extra:false,
  eDial:"#3A6B5A",eBolt:"#BB5522",eHands:"#EDEDEA",eAcc:"#BB5522",accOn:false,eng:"",eodSig:false,
  b:{bFirst:"",bName:"",bMail:"",bTel:""}};
 
@@ -346,6 +346,7 @@ function defs(){
  <filter id="fx-brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="7 .05" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge><feColorMatrix in="m" values="${MATF[S.mat]}" result="c"/><feDropShadow in="c" dx="0" dy=".6" stdDeviation=".7" flood-opacity=".3"/></filter>
  <filter id="alu"><feColorMatrix values="0.4 .8 .14 0 .27  0.4 .8 .14 0 .27  0.4 .8 .15 0 .28  0 0 0 1 0"/></filter>
  <filter id="steel"><feColorMatrix values="0.75 1.45 .25 0 .17  0.75 1.45 .25 0 .18  0.75 1.45 .3 0 .2  0 0 0 1 0"/></filter>
+ <filter id="anod"><feColorMatrix values="${anodM()}"/></filter>
  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx=".18" dy=".28" stdDeviation=".16" flood-opacity=".5"/></filter>
  <filter id="drop" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-opacity=".28"/></filter>
  <pattern id="rib" width="2" height=".22" patternUnits="userSpaceOnUse"><rect width="2" height=".11" fill="#fff" opacity=".05"/><rect y=".11" width="2" height=".11" fill="#000" opacity=".25"/></pattern>
@@ -439,7 +440,7 @@ function front(){
  const c=cur(),metal=S.strap==="metal";
  let o=defs();
  o+=metal?links(-1)+links(1)+lugs5(-1)+lugs5(1)+`<g filter="url(#fx-brush)"><rect x="-8.6" y="-20.2" width="17.2" height="4" fill="${tone(90,0)}"/><rect x="-8.6" y="15.8" width="17.2" height="3.8" fill="${tone(70,0)}"/></g>`:scratch();
- o+=`<g filter="url(#drop)"><image href="${CASEIMG}" x="${IMG.x}" y="${IMG.y}" width="${IMG.w}" height="${IMG.h}" ${metal?'clip-path="url(#body)"':""} filter="url(#${S.mat==="inox"?"steel":"alu"})"/></g>`;
+ o+=`<g filter="url(#drop)"><image href="${CASEIMG}" x="${IMG.x}" y="${IMG.y}" width="${IMG.w}" height="${IMG.h}" ${metal?'clip-path="url(#body)"':""} filter="url(#${caseF()})"/></g>`;
  if(metal)o+=endpiece(-1)+endpiece(1);
  return o+dial(c);
 }
@@ -460,7 +461,7 @@ function back(){
  <text font-size=".95" letter-spacing=".35"><textPath href="#bkTop" startOffset="50%">AF VALTIER · SEMIORKA</textPath></text>
  <text font-size=".8" letter-spacing=".3"><textPath href="#bkBot" startOffset="50%">MODEL 001 · N° DE SÉRIE</textPath></text>
  ${eng?`<text y="4.4" font-size=".85" letter-spacing=".22">${eng}</text>`:""}
- ${isE()&&S.eodSig?`<text y="${eng?6.2:4.8}" font-size=".75" letter-spacing=".4">EOD</text>`:""}</g>`;
+ ${isE()?`<text y="${eng?6.2:4.8}" font-size=".75" letter-spacing=".4">EOD</text>`:""}</g>`;
  return o;
 }
 function draw(){
@@ -476,13 +477,20 @@ const matCards=()=>`<div class="opts">${Object.entries(MATS).map(([k,m])=>`<butt
 const strapCards=()=>`<div class="opts">${Object.entries(STRAPS).map(([k,[n,s]])=>`<button type="button" class="card" data-g="strap" data-v="${k}" aria-pressed="${S.strap===k}"><div>${n}<small>${s}</small></div></button>`).join("")}</div>`;
 const extraCard=()=>`<div class="opts"><button type="button" class="card" data-g="extra" aria-pressed="${S.extra}"><div>${S.extra?"Bracelet scratch noir ajouté":"Ajouter un bracelet scratch noir"}<small>Livré en plus, la montre passe sur bracelet métal. Prix à définir.</small></div></button></div>`;
 const engInput=()=>`<label class="f" for="eng" style="margin-top:0">Texte gravé sous le logo AF <span>(facultatif, 22 caractères)</span></label><input type="text" id="eng" maxlength="22" value="${esc(S.eng)}" placeholder="Prénom, date, texte court">`;
-const MATNOTE="Ø 40,00 mm, 13 mm, fond vissé plein, lunette lisse intégrée. Alu : gris naturel de l'impression JLC3DP, teintes d'anodisation à vérifier sur le devis.";
+const MATNOTE="Ø 40,00 mm, 13 mm, fond vissé plein, lunette lisse intégrée. Standard : alu gris naturel de l'impression JLC3DP. Couleurs anodisées en EOD Defined.";
+// Couleurs anodisées (EOD Defined, alu seulement). Teintes réelles JLC3DP À CONFIRMER sur le devis.
+const ANOD=PAL.filter(p=>p[1]!=="#FFFFFF");
+const anodOn=()=>isE()&&S.mat==="alu"&&!!S.caseCol;
+const caseF=()=>S.mat==="inox"?"steel":anodOn()?"anod":"alu";
+const anodM=()=>{const h=S.caseCol||"#777788",c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);return c.map(k=>{const a=.35+1.25*k;return `${(a*.3).toFixed(3)} ${(a*.59).toFixed(3)} ${(a*.11).toFixed(3)} 0 ${(k*.12+.02).toFixed(3)}`}).join("  ")+"  0 0 0 1 0"};
+const caseName=()=>MATS[S.mat].n+(anodOn()?` anodisé ${S.caseColN} (teinte à confirmer)`:S.mat==="alu"?" gris naturel":"");
 
 function stdPanel(){
  $("controls").innerHTML=
   sec("Boîtier",MATS[S.mat].n,matCards()+`<p class="note">${MATNOTE}</p>`)
  +sec("Cadran",S.dialN,sw("dial",PAL,S.dial)+`<p class="note">Laiton 0,50, brossage soleillé, peint à la main. Index Track Spear blancs.</p>`)
  +sec("Aiguille des heures SplitBolt",S.boltN,sw("bolt",HANDS,S.bolt))
+ +sec("Aiguilles minutes et secondes",S.handsN||"Blanc pur",sw("hands",PAL,S.hands))
  +sec("Bracelet",STRAPS[S.strap][0],strapCards())
  +sec("Gravure du fond",S.eng.trim()||"N° de série",engInput()+`<p class="note">Toujours gravés : AF VALTIER · SEMIORKA, logo AF, MODEL 001 et n° de série.</p>`)
  +sec("Bracelet en supplément",S.extra?"Scratch noir":"Aucun",extraCard());
@@ -497,8 +505,8 @@ function atelier(){
   dial:`<h3>Le cadran</h3><p>N'importe quelle teinte, laquée à la main sur laiton brossé soleil. Donne une référence RAL ou Pantone, ou choisis-la ici.</p>${wheel("eDial","Teinte du cadran")}<p class="sub">Ou pars d'une couleur officielle</p>${sw("eDial",PAL,S.eDial)}`,
   hands:`<h3>Les aiguilles</h3><p>La SplitBolt des heures et les aiguilles minutes et secondes, chacune dans sa teinte.</p><div class="wheels">${wheel("eBolt","SplitBolt","Heures")}${wheel("eHands","Minutes, secondes","Provisoires")}</div>`,
   acc:`<h3>L'accent</h3><p>Une touche de couleur sur l'inscription SEMIORKA, comme un fil de couleur sur une pièce sombre.</p><div class="row"><button type="button" class="tog" data-g="accOn" aria-pressed="${S.accOn}">${S.accOn?"Accent activé":"Activer l'accent"}</button></div>${S.accOn?wheel("eAcc","Couleur d'accent"):""}`,
-  eng:`<h3>La gravure</h3><p>Ton texte sous le logo AF, au centre du fond vissé.</p>${engInput()}<div class="row"><button type="button" class="tog" data-g="eodSig" aria-pressed="${S.eodSig}">Signature EOD au dos</button></div><p class="sub">Toujours gravés : AF VALTIER · SEMIORKA, logo AF, MODEL 001, n° de série. La signature EOD reste une proposition.</p>`,
-  case:`<h3>Le boîtier</h3><p>${MATNOTE}</p>${matCards()}<p class="sub">Or, carbone, bronze : sur dossier, en EOD Bespoke.</p>`,
+  eng:`<h3>La gravure</h3><p>Ton texte sous le logo AF, au centre du fond vissé.</p>${engInput()}<p class="sub">Toujours gravés : AF VALTIER · SEMIORKA, logo AF, MODEL 001, n° de série, et « EOD », la signature des pièces EOD.</p>`,
+  case:`<h3>Le boîtier</h3><p>${MATNOTE}</p>${matCards()}${S.mat==="alu"?`<p class="sub">Couleur anodisée</p><div class="opts"><button type="button" class="card" data-g="caseCol" data-v="" aria-pressed="${!S.caseCol}" style="flex:0 1 auto"><div>Naturel</div></button></div><div style="height:14px"></div>${sw("caseCol",ANOD,S.caseCol||"-")}<p class="sub">Teintes indicatives : les couleurs réellement disponibles chez JLC3DP restent à confirmer sur le devis.</p>`:""}<p class="sub">Or, carbone, bronze : sur dossier, en EOD Bespoke.</p>`,
   strap:`<h3>Le bracelet</h3><p>Scratch noir fait main, ou métal à gros maillons avec embouts intégrés.</p>${strapCards()}<p class="sub">En supplément</p>${extraCard()}`
  };
  $("atelier").innerHTML=A[S.chap];
@@ -506,7 +514,7 @@ function atelier(){
 }
 
 function summary(){
- const c=cur(),e=isE(),items=S.tab==="eod-bespoke"?[["Programme","EOD Bespoke"]]:[["Niveau",e?"EOD Defined":"Standard"],["Boîtier",MATS[S.mat].n],["Cadran",e?c.dial.toUpperCase():S.dialN],["Index","Track Spear, blanc"],["SplitBolt",e?c.bolt.toUpperCase():S.boltN],...(e?[["Minutes, secondes",c.hands.toUpperCase()],["Accent",c.acc?c.acc.toUpperCase():"aucun"]]:[]),["Gravure",S.eng.trim()||"n° de série"],...(e&&S.eodSig?[["Signature","EOD au dos"]]:[]),["Bracelet",STRAPS[S.strap][0]],...(S.extra?[["En supplément","Bracelet scratch noir"]]:[])];
+ const c=cur(),e=isE(),items=S.tab==="eod-bespoke"?[["Programme","EOD Bespoke"]]:[["Niveau",e?"EOD Defined":"Standard"],["Boîtier",caseName()],["Cadran",e?c.dial.toUpperCase():S.dialN],["Index","Track Spear, blanc"],["SplitBolt",e?c.bolt.toUpperCase():S.boltN],...(e?[["Minutes, secondes",c.hands.toUpperCase()],["Accent",c.acc?c.acc.toUpperCase():"aucun"]]:[["Minutes, secondes",S.handsN||"Blanc pur"]]),["Gravure",S.eng.trim()||"n° de série"],...(e?[["Signature","EOD gravé au dos"]]:[]),["Bracelet",STRAPS[S.strap][0]],...(S.extra?[["En supplément","Bracelet scratch noir"]]:[])];
  const h=items.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
  $("sumStd").innerHTML=h;$("sumEod").innerHTML=h;
  document.querySelectorAll(".price").forEach(p=>p.textContent=S.tab==="eod-bespoke"?"Sur devis":"Prix à définir");
@@ -543,6 +551,8 @@ document.addEventListener("click",e=>{
  else if(g==="extra"){S.extra=!S.extra;if(S.extra)S.strap="metal"}
  else if(g==="dial"){S.dial=v;S.dialN=b.dataset.n}
  else if(g==="bolt"){S.bolt=v;S.boltN=b.dataset.n}
+ else if(g==="hands"){S.hands=v;S.handsN=b.dataset.n}
+ else if(g==="caseCol"){S.caseCol=v;S.caseColN=b.dataset.n||""}
  else if(g==="eDial")S.eDial=v.toLowerCase();
  else if(g==="accOn")S.accOn=!S.accOn;
  else if(g==="eodSig"){S.eodSig=!S.eodSig;if(S.eodSig)S.view="back"}
